@@ -1022,7 +1022,7 @@ function processTasksData(rawText) {
       newStats[key].total++;
       newStats[key].hours += parseDurationToHours(timeStr);
       
-      const isDone = statusStr.includes('تمام‌شده') || statusStr.includes('تمام شده') || statusStr.includes('تمام شده ') || statusStr.includes(' تمام شده');
+      const isDone = statusStr.includes('تمام‌شده') || statusStr.includes('تمام شده') || statusStr.includes('تمام شده ') || statusStr.includes(' تمام شده') || statusStr.includes('تکمیل') || statusStr.includes('done') || statusStr.includes('100') ||;
       if (isDone) {
         newStats[key].done++;
       }
