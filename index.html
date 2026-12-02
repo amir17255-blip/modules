@@ -849,7 +849,7 @@ document.getElementById("btn-fetch-gh").addEventListener("click", async () => {
     }
     
     saveState();
-    buildWorld();
+    ();
     applyTransform(true);
     initFilterDropdown();
     initStageFilterDropdown();
@@ -1022,7 +1022,7 @@ function processTasksData(rawText) {
       newStats[key].total++;
       newStats[key].hours += parseDurationToHours(timeStr);
       
-      const isDone = statusStr.includes('done') || statusStr.includes('تمام شده') || statusStr.includes('انجام') || statusStr.includes('100');
+      const isDone = statusStr.includes('تمام‌شده') || statusStr.includes('تمام شده') || statusStr.includes('تمام شده ') || statusStr.includes(' تمام شده');
       if (isDone) {
         newStats[key].done++;
       }
@@ -1039,7 +1039,7 @@ function processTasksData(rawText) {
 
   TASK_STATS = newStats;
   saveState();
-  buildWorld();
+  ();
   applyTransform(true);
   showToast(`✅ تعداد ${matchedCount} ردیف تسک پردازش و روی ماژول‌ها اعمال شد`);
 }
@@ -1112,7 +1112,7 @@ document.getElementById("btn-add-stage").addEventListener("click", () => {
   STAGES.push({ id, name, percent, color });
   saveState();
   renderStagesModal();
-  buildWorld();
+  ();
   applyTransform(true);
   initStageFilterDropdown();
   
@@ -1140,7 +1140,7 @@ window.deleteStage = function(stageId) {
   
   saveState();
   renderStagesModal();
-  buildWorld();
+  ();
   applyTransform(true);
   initStageFilterDropdown();
   applyFilters();
@@ -1188,7 +1188,7 @@ document.getElementById('btn-page-stages-save').addEventListener('click', () => 
   saveState();
   document.getElementById('page-stages-modal-overlay').classList.remove('show');
   
-  buildWorld();
+  ();
   applyTransform(true);
   showToast("تنظیمات مراحل صفحه ذخیره شد");
 });
@@ -1294,7 +1294,7 @@ document.getElementById('btn-modal-save').addEventListener('click', () => {
 
   saveState();
   closeModal();
-  buildWorld();
+  ();
   applyTransform(true);
   initFilterDropdown();
   showToast("با موفقیت ذخیره شد");
@@ -1324,7 +1324,7 @@ document.getElementById('btn-clear-tasks').addEventListener('click', () => {
   if(confirm("آیا از پاک کردن تمام داده‌های تسک مطمئن هستید؟")) {
     TASK_STATS = {};
     saveState();
-    buildWorld();
+    ();
     applyTransform(true);
     document.getElementById('tasks-modal-overlay').classList.remove('show');
     showToast("داده‌های تسک پاک شد");
@@ -1384,7 +1384,7 @@ function toggleCardStage(cardKey, stageId) {
 }
 
 // ===== ساخت بوم =====
-function buildWorld() {
+function () {
   try {
     nodePositions = {}; 
     Object.keys(clusterMap).forEach(k => delete clusterMap[k]);
@@ -1517,7 +1517,7 @@ function buildWorld() {
             );
 
             saveState();
-            buildWorld();
+            ();
             applyTransform(true);
             initFilterDropdown();
             showToast("ماژول حذف شد");
@@ -1552,7 +1552,7 @@ function buildWorld() {
             state.multiSelected.clear();
             document.querySelectorAll('.multi-selected').forEach(el => el.classList.remove('multi-selected'));
             saveState();
-            buildWorld();
+            ();
             applyTransform(true);
             showToast("مراحل به‌روزرسانی شد");
           });
@@ -1712,7 +1712,7 @@ function buildWorld() {
               state.multiSelected.clear();
               document.querySelectorAll('.multi-selected').forEach(el => el.classList.remove('multi-selected'));
               saveState();
-              buildWorld();
+              ();
               applyTransform(true);
               showToast("مراحل به‌روزرسانی شد");
             });
@@ -1799,7 +1799,7 @@ function buildWorld() {
                     state.hiddenStages[keys[1]] = tHidden;
 
                     saveState();
-                    buildWorld();
+                    ();
                     applyTransform(true);
                   }
                 }
@@ -1835,7 +1835,7 @@ function buildWorld() {
       renderConnections();
     }, 50);
   } catch (e) {
-    console.error("Critical error in buildWorld:", e);
+    console.error("Critical error in :", e);
     showToast("❌ خطا در رندر نقشه. بازیابی خودکار داده‌ها...");
     
     // 🌟 مکانیزم بازیابی مطمئن
@@ -1861,7 +1861,7 @@ function buildWorld() {
     saveState();
     
     try {
-      buildWorld();
+      ();
       applyTransform(true);
     } catch(recoveryErr) {
       console.error("Recovery failed:", recoveryErr);
@@ -2293,7 +2293,7 @@ document.getElementById("btn-zoom-out").addEventListener("click", () => { state.
 document.getElementById("btn-reset-view").addEventListener("click", fitView);
 document.getElementById("btn-reset-layout").addEventListener("click", () => {
   if (confirm("آیا از بازگردانی چیدمان به حالت اولیه مطمئن هستید؟")) {
-    state.customPositions = {}; saveState(); buildWorld(); applyTransform(true); fitView();
+    state.customPositions = {}; saveState(); (); applyTransform(true); fitView();
   }
 });
 
@@ -2505,7 +2505,7 @@ function init() {
 
     initFilterDropdown();
     initStageFilterDropdown();
-    buildWorld();
+    ();
     applyTransform(true);
     
     setTimeout(() => {
@@ -2525,7 +2525,7 @@ function init() {
     state.collapsedModules = {};
     
     try {
-      buildWorld();
+      ();
       applyTransform(true);
     } catch (err) {
       console.error("Failed to recover in init:", err);
