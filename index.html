@@ -59,7 +59,7 @@
   /* ===== Custom Filter Dropdown ===== */
   .custom-dropdown { position: relative; display: inline-block; }
   .custom-dropdown-menu {
-    display: none; position: fixed; /* موقعیت fixed برای جلوگیری از بریده شدن */
+    display: none; position: fixed;
     background: #1e293b; border: 1px solid #334155; border-radius: 8px;
     width: 220px; max-height: 300px; overflow-y: auto; z-index: 3000;
     box-shadow: 0 10px 25px rgba(0,0,0,0.5); padding: 8px;
@@ -73,12 +73,12 @@
   .custom-dropdown-item input { cursor: pointer; margin: 0; }
   
   /* ===== Modal ===== */
-  #modal-overlay, #gh-modal-overlay, #stages-modal-overlay, #page-stages-modal-overlay, #tasks-modal-overlay {
+  #modal-overlay, #gh-modal-overlay, #stages-modal-overlay, #page-stages-modal-overlay, #tasks-modal-overlay, #module-tasks-modal-overlay {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
     z-index: 4000; display: none; align-items: center; justify-content: center;
   }
-  #modal-overlay.show, #gh-modal-overlay.show, #stages-modal-overlay.show, #page-stages-modal-overlay.show, #tasks-modal-overlay.show { display: flex; }
+  #modal-overlay.show, #gh-modal-overlay.show, #stages-modal-overlay.show, #page-stages-modal-overlay.show, #tasks-modal-overlay.show, #module-tasks-modal-overlay.show { display: flex; }
   .modal-content {
     background: #1e293b; border: 1px solid #334155; border-radius: 12px;
     padding: 24px; width: 450px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
@@ -172,7 +172,7 @@
   .module-card:hover { border-color: #475569; }
   .module-cluster.highlight .module-card { box-shadow: 0 0 0 2px #fbbf24, 0 12px 40px rgba(251,191,36,0.25); }
   
-  .module-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-left: 55px; }
+  .module-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-left: 80px; }
   .module-title { font-size: 16px; font-weight: 700; color: #f1f5f9; line-height: 1.3; flex: 1; transition: font-size 0.3s; pointer-events: none; text-align: right; }
   .module-badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; transition: opacity 0.3s; pointer-events: none; }
   .badge-reh { background: #422006; color: #fbbf24; border: 1px solid #78350f; }
@@ -277,6 +277,8 @@
   .action-btn.btn-delete:hover { background: #7f1d1d; color: #fff; border-color: #ef4444; }
   .action-btn.btn-stage-settings { color: #a78bfa; }
   .action-btn.btn-stage-settings:hover { background: #4c1d95; color: #fff; border-color: #8b5cf6; }
+  .action-btn.btn-tasks { color: #38bdf8; }
+  .action-btn.btn-tasks:hover { background: #0369a1; color: #fff; border-color: #0ea5e9; }
 
   /* 🌟 استایل کارت‌های انتخاب شده برای تغییر گروهی */
   .module-card.multi-selected,
@@ -325,9 +327,9 @@
     <button id="btn-add-module" class="success">➕ ماژول جدید</button>
     <button id="btn-manage-stages">⚙️ مدیریت مراحل</button>
     <button id="btn-import-tasks" style="background: #0369a1; border-color: #0ea5e9; color: #e0f2fe;">📊 ورود داده‌های تسک</button>
-    <button id="btn-save-gh" title="ذخیره تغییرات">☁️ ذخیره</button>
-    <button id="btn-fetch-gh" title="دریافت آخرین تغییرات">☁️ دریافت  </button>
-    <button id="btn-gh-settings" title="تنظیمات اتصال  ">⚙️</button>
+    <button id="btn-save-gh" title="ذخیره تغییرات در گیت‌هاب">☁️ ذخیره در گیت‌هاب</button>
+    <button id="btn-fetch-gh" title="دریافت آخرین تغییرات از گیت‌هاب">☁️ دریافت از گیت‌هاب</button>
+    <button id="btn-gh-settings" title="تنظیمات اتصال به گیت‌هاب">⚙️</button>
   </div>
 
   <div class="toolbar-group">
@@ -425,7 +427,7 @@
     <h2>📊 ورود داده‌های تسک (از اکسل)</h2>
     <p style="font-size: 12px; color: #cbd5e1; line-height: 1.5;">
       برای اتصال داده‌های اکسل به نقشه، مراحل زیر را انجام دهید:<br>
-      ۱. در فایل اکسل خود (شیت اصلی که داده‌هاست)، ستون‌های <b>ماژول</b>، <b>مجموع زمان گزارش شده</b> و <b>وضعیت</b> را انتخاب کرده و کپی کنید (Ctrl+C).<br>
+      ۱. در فایل اکسل خود (شیت اصلی که داده‌هاست)، ستون‌های <b>ماژول</b>، <b>موضوع</b>، <b>مجری</b>، <b>مجموع زمان گزارش شده</b> و <b>وضعیت</b> را انتخاب کرده و کپی کنید (Ctrl+C).<br>
       ۲. در کادر زیر پیست کنید (Ctrl+V) و دکمه پردازش را بزنید.
     </p>
     <textarea id="tasks-data-input" placeholder="داده‌های کپی شده از اکسل را اینجا پیست کنید..."></textarea>
@@ -439,10 +441,35 @@
   </div>
 </div>
 
+<!-- Modal for View Module Tasks -->
+<div id="module-tasks-modal-overlay">
+  <div class="modal-content" style="width: 700px;">
+    <h2 id="module-tasks-modal-title">لیست تسک‌های ماژول</h2>
+    <div style="max-height: 400px; overflow-y: auto; border: 1px solid #334155; border-radius: 8px;">
+      <table style="width: 100%; border-collapse: collapse; text-align: right; font-size: 12px;">
+        <thead style="position: sticky; top: 0; background: #1e293b; z-index: 10;">
+          <tr>
+            <th style="padding: 10px; border-bottom: 2px solid #334155; color: #7dd3fc;">موضوع (تسک)</th>
+            <th style="padding: 10px; border-bottom: 2px solid #334155; color: #7dd3fc;">مجری</th>
+            <th style="padding: 10px; border-bottom: 2px solid #334155; color: #7dd3fc;">وضعیت</th>
+            <th style="padding: 10px; border-bottom: 2px solid #334155; color: #7dd3fc;">زمان</th>
+          </tr>
+        </thead>
+        <tbody id="module-tasks-tbody">
+          <!-- Tasks will be generated here -->
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-actions" style="margin-top: 16px;">
+      <button id="btn-module-tasks-close" class="danger">بستن</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal for GitHub Settings -->
 <div id="gh-modal-overlay">
   <div class="modal-content">
-    <h2>تنظیمات ‌</h2>
+    <h2>تنظیمات گیت‌هاب</h2>
     <label>نام کاربری (Owner):</label>
     <input type="text" id="gh-owner" placeholder="مثلا: username">
     <label>نام مخزن (Repository):</label>
@@ -716,14 +743,14 @@ document.getElementById("btn-gh-save").addEventListener("click", () => {
   }
   localStorage.setItem(LS_GH_KEY, JSON.stringify(conf));
   document.getElementById("gh-modal-overlay").classList.remove("show");
-  showToast("✅ تنظیمات با موفقیت ذخیره شد");
+  showToast("✅ تنظیمات گیت‌هاب با موفقیت ذخیره شد");
 });
 
 document.getElementById("btn-save-gh").addEventListener("click", async () => {
   const conf = getGHConfig();
-  if (!conf) { showToast("ابتدا از دکمه ⚙️ تنظیمات را وارد کنید"); return; }
+  if (!conf) { showToast("ابتدا از دکمه ⚙️ تنظیمات گیت‌هاب را وارد کنید"); return; }
   
-  showToast("در حال ذخیره  ‌...");
+  showToast("در حال ذخیره در گیت‌هاب...");
   const url = `https://api.github.com/repos/${conf.owner}/${conf.repo}/contents/${conf.path}`;
   
   const data = {
@@ -758,7 +785,7 @@ document.getElementById("btn-save-gh").addEventListener("click", async () => {
     });
     
     if (putRes.ok) {
-      showToast("✅ با موفقیت ذخیره شد");
+      showToast("✅ با موفقیت در گیت‌هاب ذخیره شد");
     } else {
       if (putRes.status === 401) showToast("❌ خطا: توکن نامعتبر است. (Bad Credentials)");
       else if (putRes.status === 403) showToast("❌ خطا: دسترسی کافی نیست. (توکن باید دسترسی repo داشته باشد)");
@@ -775,9 +802,9 @@ document.getElementById("btn-save-gh").addEventListener("click", async () => {
 
 document.getElementById("btn-fetch-gh").addEventListener("click", async () => {
   const conf = getGHConfig();
-  if (!conf) { showToast("ابتدا از دکمه ⚙️ تنظیمات را وارد کنید"); return; }
+  if (!conf) { showToast("ابتدا از دکمه ⚙️ تنظیمات گیت‌هاب را وارد کنید"); return; }
   
-  showToast("در حال دریافت  ...");
+  showToast("در حال دریافت از گیت‌هاب...");
   const url = `https://api.github.com/repos/${conf.owner}/${conf.repo}/contents/${conf.path}`;
   
   try {
@@ -826,7 +853,7 @@ document.getElementById("btn-fetch-gh").addEventListener("click", async () => {
     applyTransform(true);
     initFilterDropdown();
     initStageFilterDropdown();
-    showToast("✅ اطلاعات با موفقیت ‌بارگذاری شد");
+    showToast("✅ اطلاعات با موفقیت از گیت‌هاب بارگذاری شد");
   } catch(e) {
     console.error("خطای دقیق:", e);
     showToast("❌ خطا در پردازش اطلاعات دریافتی: " + e.message);
@@ -913,7 +940,6 @@ function isModuleMatch(appName, excelName) {
   if (cleanApp === cleanExcel) return true;
   if (cleanApp.includes(cleanExcel) || cleanExcel.includes(cleanApp)) return true;
   
-  // تطبیق کلمه به کلمه (برای ترتیب‌های متفاوت)
   const appWords = cleanApp.split(" ").filter(w => w.length > 1);
   const excelWords = cleanExcel.split(" ").filter(w => w.length > 1);
   
@@ -944,22 +970,30 @@ function processTasksData(rawText) {
   const lines = rawText.split('\n').filter(l => l.trim() !== '');
   if (lines.length === 0) { showToast("داده‌ای یافت نشد."); return; }
 
-  let moduleIdx = -1, timeIdx = -1, statusIdx = -1;
+  let moduleIdx = -1, timeIdx = -1, statusIdx = -1, subjectIdx = -1, executorIdx = -1;
   let dataStartIndex = 0;
 
+  // پیدا کردن هدرها
   for (let i = 0; i < lines.length; i++) {
     const cols = lines[i].split('\t');
     if (cols.some(c => c.includes('ماژول')) && cols.some(c => c.includes('وضعیت'))) {
-      moduleIdx = cols.findIndex(c => c.includes('ماژول'));
+      moduleIdx = cols.findIndex(c => c.includes('ماژول') || c.includes('Row Labels'));
       timeIdx = cols.findIndex(c => c.includes('مجموع زمان گزارش شده'));
       statusIdx = cols.findIndex(c => c.includes('وضعیت'));
+      subjectIdx = cols.findIndex(c => c.includes('موضوع'));
+      executorIdx = cols.findIndex(c => c.includes('مجری'));
       dataStartIndex = i + 1;
       break;
     }
   }
 
+  // اگر هدر پیدا نشد، حالت پیش‌فرض
   if (moduleIdx === -1) {
-    moduleIdx = 0; timeIdx = 1; statusIdx = 2;
+    moduleIdx = 0; 
+    subjectIdx = 2; 
+    statusIdx = 3;
+    executorIdx = 1;
+    timeIdx = -1; // اگر زمان پیدا نشد
     dataStartIndex = 0;
   }
 
@@ -968,11 +1002,13 @@ function processTasksData(rawText) {
   
   for (let i = dataStartIndex; i < lines.length; i++) {
     const cols = lines[i].split('\t');
-    if (cols.length <= Math.max(moduleIdx, timeIdx, statusIdx)) continue;
+    if (cols.length <= Math.max(moduleIdx, statusIdx)) continue;
 
     let modName = cols[moduleIdx] ? cols[moduleIdx].trim() : '';
-    const timeStr = cols[timeIdx] ? cols[timeIdx].trim() : '';
+    const timeStr = timeIdx !== -1 && cols[timeIdx] ? cols[timeIdx].trim() : '';
     const statusStr = cols[statusIdx] ? cols[statusIdx].trim().toLowerCase() : '';
+    const subjectStr = subjectIdx !== -1 && cols[subjectIdx] ? cols[subjectIdx].trim() : 'بدون موضوع';
+    const executorStr = executorIdx !== -1 && cols[executorIdx] ? cols[executorIdx].trim() : 'نامشخص';
 
     if (!modName || modName === "Grand Total" || modName.includes("Row Labels")) continue;
 
@@ -981,16 +1017,23 @@ function processTasksData(rawText) {
     if (matchedMod) {
       matchedCount++;
       const key = matchedMod.id;
-      if (!newStats[key]) newStats[key] = { hours: 0, done: 0, total: 0 };
+      if (!newStats[key]) newStats[key] = { hours: 0, done: 0, total: 0, tasks: [] };
       
       newStats[key].total++;
       newStats[key].hours += parseDurationToHours(timeStr);
       
-      if (statusStr.includes('done') || statusStr.includes('تکمیل') || statusStr.includes('انجام') || statusStr.includes('100')) {
+      const isDone = statusStr.includes('done') || statusStr.includes('تکمیل') || statusStr.includes('انجام') || statusStr.includes('100');
+      if (isDone) {
         newStats[key].done++;
       }
-    } else {
-      console.warn("ماژول در اکسل مچ نشد:", modName);
+
+      // ذخیره اطلاعات تسک در آرایه
+      newStats[key].tasks.push({
+        subject: subjectStr,
+        executor: executorStr,
+        status: statusStr || 'در انتظار',
+        time: timeStr || '0'
+      });
     }
   }
 
@@ -1288,6 +1331,46 @@ document.getElementById('btn-clear-tasks').addEventListener('click', () => {
   }
 });
 
+// 🌟 نمایش لیست تسک‌های یک ماژول
+function showModuleTasks(modId) {
+  const mod = MODULES_DATA.find(m => m.id === modId);
+  if (!mod) return;
+  
+  document.getElementById('module-tasks-modal-title').textContent = 'لیست تسک‌های ماژول: ' + mod.name;
+  const tbody = document.getElementById('module-tasks-tbody');
+  tbody.innerHTML = '';
+  
+  const stats = TASK_STATS[modId];
+  
+  if (!stats || !stats.tasks || stats.tasks.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="padding: 20px; text-align: center; color: #94a3b8;">تسکی برای این ماژول ثبت نشده است.</td></tr>';
+  } else {
+    stats.tasks.forEach(task => {
+      const tr = document.createElement('tr');
+      tr.style.borderBottom = '1px solid #334155';
+      
+      let statusColor = '#94a3b8';
+      const s = task.status.toLowerCase();
+      if (s.includes('done') || s.includes('100')) statusColor = '#22c55e';
+      else if (s.includes('progress')) statusColor = '#fbbf24';
+      
+      tr.innerHTML = `
+        <td style="padding: 10px; border-bottom: 1px solid #2a3340;">${escapeHtml(task.subject)}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #2a3340; color: #cbd5e1;">${escapeHtml(task.executor)}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #2a3340; color: ${statusColor}; font-weight: bold;">${escapeHtml(task.status)}</td>
+        <td style="padding: 10px; border-bottom: 1px solid #2a3340; direction: ltr; text-align: right;">${escapeHtml(task.time)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  
+  document.getElementById('module-tasks-modal-overlay').classList.add('show');
+}
+
+document.getElementById('btn-module-tasks-close').addEventListener('click', () => {
+  document.getElementById('module-tasks-modal-overlay').classList.remove('show');
+});
+
 function toggleCardStage(cardKey, stageId) {
   let stages = state.cardStage[cardKey] || ['back'];
   if (!Array.isArray(stages)) stages = [stages];
@@ -1379,6 +1462,7 @@ function buildWorld() {
 
         card.innerHTML = `
           <div class="card-actions">
+            <div class="action-btn btn-tasks" title="مشاهده تسک‌ها">📋</div>
             <div class="action-btn btn-edit" title="ویرایش ماژول">✎</div>
             <div class="action-btn btn-delete" title="حذف ماژول">✕</div>
           </div>
@@ -1402,6 +1486,12 @@ function buildWorld() {
           <span class="drag-handle" title="برای ایجاد اتصال بکشید"></span>
         `;
         clusterEl.appendChild(card);
+
+        card.querySelector('.btn-tasks').addEventListener('mousedown', (e) => e.stopPropagation());
+        card.querySelector('.btn-tasks').addEventListener('click', (e) => {
+          e.stopPropagation();
+          showModuleTasks(cl.mod.id);
+        });
 
         card.querySelector('.btn-edit').addEventListener('mousedown', (e) => e.stopPropagation());
         card.querySelector('.btn-edit').addEventListener('click', (e) => {
@@ -2050,7 +2140,6 @@ function startConnection(fromKey) {
   const autoPan = () => {
     if (!draggingConn) return;
     
-    // اگر ماوس هنوز حرکت نکرده، حلقه ادامه پیدا کند
     if (connMouseX === 0 && connMouseY === 0) {
       autoPanReq = requestAnimationFrame(autoPan);
       return;
@@ -2058,8 +2147,8 @@ function startConnection(fromKey) {
 
     const rect = canvas.getBoundingClientRect();
     let dx = 0, dy = 0;
-    const threshold = 40; // فاصله از لبه برای شروع جابه‌جایی
-    const panSpeed = 12;  // سرعت جابه‌جایی
+    const threshold = 40; 
+    const panSpeed = 15;  
 
     if (connMouseX < rect.left + threshold && state.pan.x < 10000) dx = panSpeed;
     else if (connMouseX > rect.right - threshold && state.pan.x > -10000) dx = -panSpeed;
@@ -2070,8 +2159,8 @@ function startConnection(fromKey) {
     if (dx !== 0 || dy !== 0) {
       state.pan.x += dx;
       state.pan.y += dy;
-      applyTransform(false); // اعمال جابه‌جایی
-      updateTempPath();      // آپدیت خطِ در حال کشیدن
+      applyTransform(false); 
+      updateTempPath();      
     }
     autoPanReq = requestAnimationFrame(autoPan);
   };
@@ -2171,7 +2260,7 @@ function applyTransform(needRender = false) {
 
 canvas.addEventListener("mousedown", (e) => {
   if (e.target.closest(".module-card") || e.target.closest(".page-node") || e.target.closest("#toolbar") ||
-      e.target.closest(".conn-btn") || e.target.closest(".card-actions") || e.target.closest(".stage-btn-group") || e.target.closest("#modal-overlay") || e.target.closest("#gh-modal-overlay") || e.target.closest("#page-stages-modal-overlay") || e.target.closest("#tasks-modal-overlay")) return;
+      e.target.closest(".conn-btn") || e.target.closest(".card-actions") || e.target.closest(".stage-btn-group") || e.target.closest("#modal-overlay") || e.target.closest("#gh-modal-overlay") || e.target.closest("#page-stages-modal-overlay") || e.target.closest("#tasks-modal-overlay") || e.target.closest("#module-tasks-modal-overlay")) return;
   if (e.button !== 0) return;
   isPanning = true;
   panStart = { x: e.clientX, y: e.clientY, panX: state.pan.x, panY: state.pan.y };
